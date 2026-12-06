@@ -1,5 +1,3 @@
-КОМПАКТНАЯ КОПИЯ CHARITYHUB
-
 Папка предназначена для запуска через Docker Desktop (Linux containers).
 
 1. Запустите Docker Desktop.
@@ -25,4 +23,3 @@
 генерируются командой node scripts/setup.mjs.
 
 Проверено: Compose config, 9 тестов Frontend и целостность копируемых файлов.
-Сборка Docker именно этой копии ещё не запускалась.
