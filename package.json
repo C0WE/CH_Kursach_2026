@@ -1,0 +1,16 @@
+{
+  "name": "charityhub",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "install:all": "node scripts/workspaces.mjs install",
+    "build": "node scripts/workspaces.mjs build",
+    "test": "node scripts/workspaces.mjs test",
+    "test:e2e": "node --test tests/e2e.test.mjs",
+    "test:failures": "node --test tests/failures.test.mjs",
+    "format": "prettier --write frontend/src services scripts tests docs README.md package.json docker-compose.yml"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}

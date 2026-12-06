@@ -1,0 +1,5 @@
+node_modules
+dist
+.local
+CharityHub_Architecture.md
+docs/api/*.json

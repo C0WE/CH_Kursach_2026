@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+enum DonationStatus {
+  pending
+  success
+  failed
+}
+enum PaymentStatus {
+  created
+  confirmed
+  failed
+}
+model Donation {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  campaignId String @map("campaign_id") @db.Uuid
+  amountMinor BigInt @map("amount_minor")
+  currency String @default("RUB") @db.Char(3)
+  status DonationStatus @default(pending)
+  createdAt DateTime @default(now()) @map("created_at")
+  paidAt DateTime? @map("paid_at")
+  attempts PaymentAttempt[]
+  @@index([campaignId, status])
+  @@index([userId, createdAt])
+  @@map("donations")
+}
+model PaymentAttempt {
+  id String @id @default(uuid()) @db.Uuid
+  donationId String @map("donation_id") @db.Uuid
+  donation Donation @relation(fields: [donationId], references: [id])
+  externalReference String @unique @map("external_reference")
+  status PaymentStatus @default(created)
+  createdAt DateTime @default(now()) @map("created_at")
+  @@index([donationId])
+  @@map("payment_attempts")
+}

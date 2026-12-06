@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+secrets/
+coverage/
+*.log
+.local/
+/auth_db.sql
+/campaign_db.sql
+/donation_db.sql
