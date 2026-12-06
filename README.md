@@ -76,7 +76,7 @@ Unit-тесты не требуют БД. E2E использует localhost:808
 
 ## Материалы курсовой
 
-- [Исходный план](CharityHub_Architecture.md) сохранён без изменений.
+- [Исходный план](CharityHub_Architecture.md)
 - [Реализованная архитектура и решения](docs/architecture.md).
 - [Диаграммы компонентов, данных и взаимодействий](docs/diagrams.md).
 - [Проверки и ограничения](docs/testing.md).
